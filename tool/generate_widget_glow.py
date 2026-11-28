@@ -81,7 +81,8 @@ def main():
         "<resources>\n"
         '    <style name="WidgetTimerSession">\n'
         '        <item name="android:layout_width">wrap_content</item>\n'
-        '        <item name="android:layout_height">wrap_content</item>\n'
+        '        <item name="android:layout_height">match_parent</item>\n'
+        '        <item name="android:gravity">bottom</item>\n'
         '        <item name="android:fontFamily">sans-serif-medium</item>\n'
         '        <item name="android:fontFeatureSettings">tnum</item>\n'
         '        <item name="android:textSize">15sp</item>\n'

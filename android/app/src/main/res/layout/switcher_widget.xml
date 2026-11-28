@@ -4,7 +4,7 @@
      the app's tiles (D62); the rows take their height (adjustViewBounds),
      so any space left is above the tiles (and the timer), toward the
      thumb-far end, as in the app. The optional timer row (D62)
-     sits above them, left-aligned, 20 dp high
+     sits above them, left-aligned, bottom edges aligned, 20 dp high
      (SwitcherWidget.timerRowHeight), and is gone unless turned on in
      Settings. Tapping an empty slot opens "Set up activity" for it; the
      background does nothing. -->
@@ -20,21 +20,25 @@
          With Neon the session glows in the primary colour; text shadows
          cannot be set at run time, so there is one session view per glow
          colour (generated) and the provider shows the right one. clipChildren
-         is off so the glow may spread past the text's box. -->
+         is off so the glow may spread past the text's box. Both texts fill
+         the row and draw from its bottom, so they share a bottom edge even
+         when a large font scale makes the session taller than the row; the
+         total's 0.6sp bottom padding makes up for its smaller descent (2sp
+         of text at about 0.29 em), so the digits share a baseline. -->
     <LinearLayout
         android:id="@+id/timer_row"
         android:layout_width="match_parent"
         android:layout_height="20dp"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:gravity="start|center_vertical"
+        android:gravity="start|bottom"
         android:orientation="horizontal"
         android:paddingStart="6dp"
         android:paddingEnd="6dp"
         android:visibility="gone">
         <FrameLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="10dp"
             android:clipChildren="false">
             <Chronometer
@@ -214,7 +218,9 @@
         <Chronometer
             android:id="@+id/timer_total"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="bottom"
+            android:paddingBottom="0.6sp"
             android:fontFamily="sans-serif-medium"
             android:fontFeatureSettings="tnum"
             android:textSize="13sp" />
