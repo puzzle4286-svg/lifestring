@@ -184,18 +184,23 @@ class _ActivityEditorState extends State<_ActivityEditor> {
                 ],
               ),
               const SizedBox(height: 16),
-              _ExpandableWrap(
-                key: const Key('icon-section'),
-                label: 'Icon',
-                itemExtent: 44,
-                selectedIndex: _icon == null
-                    ? 0
-                    : activityIcons.keys.toList().indexOf(_icon!) + 1,
-                children: _iconOptions(
-                  context,
-                  selected: _icon,
-                  color: Color(_color),
-                  onSelected: (key) => setState(() => _icon = key),
+              // Rebuilt as the name changes: "None" previews its letter.
+              ListenableBuilder(
+                listenable: _name,
+                builder: (context, _) => _ExpandableWrap(
+                  key: const Key('icon-section'),
+                  label: 'Icon',
+                  itemExtent: 44,
+                  selectedIndex: _icon == null
+                      ? 0
+                      : activityIcons.keys.toList().indexOf(_icon!) + 1,
+                  children: _iconOptions(
+                    context,
+                    name: _name.text.trim(),
+                    selected: _icon,
+                    color: Color(_color),
+                    onSelected: (key) => setState(() => _icon = key),
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -245,9 +250,11 @@ class _ActivityEditorState extends State<_ActivityEditor> {
 }
 
 /// "None" plus every icon in [activityIcons]; the selected one is filled
-/// with the activity colour.
+/// with the activity colour. "None" shows [name]'s first letter, as the tile
+/// does without an icon (empty while there is no name).
 List<Widget> _iconOptions(
   BuildContext context, {
+  required String name,
   required String? selected,
   required Color color,
   required ValueChanged<String?> onSelected,
@@ -256,8 +263,9 @@ List<Widget> _iconOptions(
   final onColor = ThemeData.estimateBrightnessForColor(color) == Brightness.dark
       ? Colors.white
       : Colors.black;
-  Widget option(String? key, IconData icon, String label) {
+  Widget option(String? key, IconData? icon, String label) {
     final isSelected = key == selected;
+    final foreground = isSelected ? onColor : scheme.onSurfaceVariant;
     return Tooltip(
       message: label,
       child: Semantics(
@@ -276,11 +284,16 @@ List<Widget> _iconOptions(
               color: isSelected ? color : scheme.surfaceContainerHighest,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              icon,
-              size: 22,
-              color: isSelected ? onColor : scheme.onSurfaceVariant,
-            ),
+            alignment: Alignment.center,
+            child: icon != null
+                ? Icon(icon, size: 22, color: foreground)
+                : Text(
+                    name.isEmpty ? '' : name.characters.first.toUpperCase(),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: foreground,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
           ),
         ),
       ),
@@ -288,7 +301,7 @@ List<Widget> _iconOptions(
   }
 
   return [
-    option(null, Icons.block, 'None'),
+    option(null, null, 'None'),
     for (final MapEntry(:key, :value) in activityIcons.entries)
       option(key, value, key[0].toUpperCase() + key.substring(1)),
   ];

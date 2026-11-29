@@ -1,0 +1,3 @@
+- New "block" icon (the circle with a slash)
+- Activity editor: "None" shows the name's first letter, like the tile
+- Widget timer: session and today's total line up with a large font size

@@ -454,12 +454,14 @@ stays well under a second. Export and restore are one-off actions.
 
 ## D45 – Activity icons (schema v5)
 `activities.icon` (TEXT, nullable) stores a key from `activityIcons`
-(`lib/models/activity_icons.dart`, 32 general-purpose Material icons: work,
+(`lib/models/activity_icons.dart`, 33 general-purpose Material icons: work,
 study, reading, fitness, sleep, food, commute, gaming, social, …). A key
 rather than a code point keeps the database independent of the icon font and
 lets Flutter tree-shake icons (the map is `const`). Unknown keys (from a newer
 version) show like "no icon". Without an icon a tile shows the first letter
-of the name. Existing activities get no icon in the migration.
+of the name. Existing activities get no icon in the migration. In the
+editor the "None" option previews that letter; the circle-with-slash it
+showed before 0.6.2 is now the `block` icon.
 Backups now accept older schema versions from `minimumBackupSchemaVersion`
 (4) on: `_rowUpgrades[n]` brings a backup's raw rows from version n-1 to n,
 mirroring the migration (v5: `icon: null`). This replaces the D40 rule that

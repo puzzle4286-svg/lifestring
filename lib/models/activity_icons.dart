@@ -36,6 +36,7 @@ const Map<String, IconData> activityIcons = {
   'garden': Icons.yard_outlined,
   'health': Icons.favorite_border,
   'relax': Icons.weekend_outlined,
+  'block': Icons.block,
 };
 
 /// The icon for [key], or null if none is set (or the key is unknown, e.g.

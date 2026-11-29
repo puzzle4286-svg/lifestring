@@ -833,3 +833,16 @@ the dev one did not; tiles at the bottom of a tall widget.
 
 **Testing performed**
 - 313 tests pass. On the FP5 (release build, three widgets): equal rows.
+
+## 2026-11-29 – 0.6.2: block icon; "None" shows the letter
+
+**Requested**: the "no icon" symbol as an icon of its own; "None" shows
+the name's first letter, as the tile does.
+
+**Work completed**
+- `block` (Icons.block) added to `activityIcons`; "None" previews the
+  first letter of the name as it is typed (D45).
+- Also released: the widget timer's bottom-edge alignment fix.
+
+**Testing performed**
+- 313 tests pass. Debug build installed on the FP5.

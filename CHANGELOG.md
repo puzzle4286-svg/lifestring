@@ -5,6 +5,20 @@ explicitly under **Database**.
 
 ## [Unreleased]
 
+## [0.6.2] – 2026-11-29
+
+### Added
+- Icons: a "block" icon (the circle with a slash that used to stand for
+  "None").
+
+### Changed
+- Activity editor: the "None" icon option shows the first letter of the
+  name, as the tile does without an icon.
+
+### Fixed
+- Widget timer: with a large font size, the session and today's total now
+  line up along the bottom.
+
 ## [0.6.1] – 2026-11-28
 
 ### Fixed
